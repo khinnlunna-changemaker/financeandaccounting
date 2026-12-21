@@ -1,7 +1,171 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Finance & Accounting Essential</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Manrope:wght@600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"></head><body>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Manrope:wght@600;800&display=swap" rel="stylesheet"><style>:root{--sky:#A9D6E5;--pale:#EFF7FA;--nude:#E9DED5;--navy:#19324D;--ink:#29343D;--grey:#75828A;--soft:#5F6B73}
+*{box-sizing:border-box}body{margin:0;font:16px/1.7 Inter,system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3,.brand,.row strong{font-family:Manrope,sans-serif;color:var(--navy);line-height:1.2}h1{font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-.02em}h2{margin-top:2em}a{color:var(--navy)}:focus-visible{outline:3px solid var(--navy)}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:16px 4vw;border-bottom:1px solid var(--sky);background:#fff;position:relative;z-index:9}
+.brand{font-weight:800;text-decoration:none}nav{display:flex;flex-wrap:wrap;margin-left:auto}nav>a,.drop>a{display:block;padding:8px 9px;text-decoration:none;font-size:.9rem;border-bottom:2px solid transparent}nav>a:hover,.drop>a:hover{border-color:var(--sky)}
+.drop{position:relative}.sub{display:none;position:absolute;background:#fff;border:1px solid var(--sky);min-width:240px}.drop:hover .sub,.drop:focus-within .sub{display:block}.sub a{display:block;padding:7px 12px;text-decoration:none;font-size:.9rem}.sub a:hover{background:var(--pale)}
+input{font:inherit;padding:8px 10px;border:1px solid var(--grey);border-radius:2px;width:190px;max-width:100%}#menu{display:none}
+.hero,.wrap{max-width:1120px;margin:auto;padding:40px 24px}.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center;padding-block:72px}.hero svg{width:100%}
+.lead{font-size:1.12rem;color:var(--soft);max-width:60ch}.btn{font:600 .95rem Inter,sans-serif;background:var(--sky);color:var(--navy);border:0;border-radius:2px;padding:12px 22px;cursor:pointer}
+.row{display:grid;grid-template-columns:60px 1fr 1.6fr;gap:20px;align-items:baseline;border-top:1px solid var(--sky);padding:28px 0;text-decoration:none}.row strong{font-size:1.4rem}.row p{margin:0;color:var(--soft)}.row:hover{background:var(--pale)}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid var(--nude);padding:12px 0}.list a{font-weight:600}.list span{display:block;color:var(--soft);font-size:.9rem}
+.doc{display:grid;grid-template-columns:260px minmax(0,1fr) 200px;gap:40px;padding:0 4vw}article{max-width:720px;padding:24px 0 60px}
+.side{border-right:1px solid var(--sky);padding:24px 16px 24px 0;position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;font-size:.9rem}summary{cursor:pointer;font-weight:600;padding:8px 0}.side h3{font-size:.85rem;margin:10px 0 2px}.side a{display:block;padding:3px 10px;text-decoration:none}.side a[aria-current]{background:var(--pale);border-left:3px solid var(--sky);font-weight:600}
+.toc{position:sticky;top:0;align-self:start;padding-top:32px;font-size:.88rem}.toc button{display:block;background:none;border:0;padding:5px 0;text-align:left;font:inherit;color:var(--soft);cursor:pointer}
+.crumbs,.status{font-size:.85rem;color:var(--soft)}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--sky);padding:9px 12px;text-align:left}th{background:var(--pale)}
+.calc{background:var(--pale);padding:20px}.calc input{display:block;width:100%}
+footer{border-top:3px solid var(--sky);padding:32px 4vw;font-size:.9rem}#links a{margin-right:18px;display:inline-block}#top{position:fixed;right:16px;bottom:16px}
+@media(max-width:1100px){.doc{grid-template-columns:220px minmax(0,1fr)}.toc{display:none}}
+@media(max-width:800px){#menu{display:block;margin-left:auto}nav{display:none;width:100%;margin:0;flex-direction:column}nav.open{display:flex}.sub{display:block;position:static;border:0;padding-left:14px}input{width:100%}.hero,.doc,.row{grid-template-columns:minmax(0,1fr)}.side{position:static;border:0;border-bottom:1px solid var(--sky);max-height:none;order:2}}
+</style></head><body>
 <header><a class="brand" href="#/">Finance &amp; Accounting Essential</a><button id="menu">Menu</button><nav id="nav"></nav><input id="q" type="search" placeholder="Search" aria-label="Search"></header>
 <main id="app"></main>
 <footer><strong>Finance &amp; Accounting Essential</strong><p>Practical knowledge. Professional standards. Better financial decisions.</p><p id="links"></p><p>© 2026 Finance &amp; Accounting Essential. Reference notes, not professional advice.</p></footer>
 <button id="top" class="btn" hidden>Back to top</button>
-<script src="js/content.js"></script><script src="js/topics.js"></script><script src="js/app.js"></script></body></html>
+<script>/* ALL SITE CONTENT IS IN THIS FILE. Edit, save, commit.
+   status: s = checked against a secondary (professional firm) source; g = general explanation; p = placeholder
+   date: when you last checked it. src: keys from SOURCES. */
+const CHECKED="21 Dec 2026";
+const SOURCES={
+ gdt:["General Department of Taxation","https://www.tax.gov.kh/en"],
+ mlvt:["Ministry of Labour and Vocational Training","https://www.mlvt.gov.kh"],
+ nssf:["National Social Security Fund","https://www.nssf.gov.kh"],
+ ifrs:["IFRS Foundation: standards","https://www.ifrs.org/issued-standards/"],
+ fasb:["FASB (US GAAP)","https://www.fasb.org"],
+ kwage:["KPMG: 2027 minimum wage","https://kpmg.com/kh/en/insights/2026/11/New-Minimum-Wage-for-2027.html"],
+ knssf:["KPMG: NSSF wage thresholds","https://kpmg.com/kh/en/insights/2026/11/new-minimum-and-ceiling-contributory-wages-under-social-security.html"],
+ ktax:["KPMG: 2026 compliance reminders","https://kpmg.com/kh/en/insights/2025/12/technical-update-2026.html"],
+ tos:["Acclime: Cambodia payroll guide","https://cambodia.acclime.com/guides/payroll-hr-requirements/"],
+ cal:["DFDL: Cambodia tax calendar","https://www.dfdl.com/locations/cambodia/tax-calendar/"]};
+const P=(t,note)=>({t,status:"p",body:`<p>${note||"Add your notes, examples and references here."}</p>`});
+const I=(t,status,body,src,extra)=>({t,status,body,src,...extra});
+const table=r=>`<div class="scroll"><table>${r.map((x,i)=>`<tr>${x.map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join("")}</tr>`).join("")}</table></div>`;
+const PAGES={
+finance:{title:"Finance Modules",desc:"Practical finance topics for daily work.",items:[
+ I("Financial Management","g","<p>Planning and controlling funds: investment, financing and working capital decisions.</p>"),
+ I("Budgeting and Forecasting","g","<p>A budget sets targets; a forecast updates the expected result. Variance = actual − budget.</p>"),
+ I("Financial Reporting","g","<p>Month-end close: reconcile, post accruals, review, then issue statements.</p>"),
+ I("Financial Analysis","g",table([["Ratio","Formula"],["Current ratio","Current assets ÷ current liabilities"],["Gross margin","Gross profit ÷ revenue"],["Debt to equity","Total debt ÷ equity"]])),
+ I("Cash Flow Management","g","<p>Cash conversion cycle = inventory days + receivable days − payable days.</p>"),
+ I("Financial Planning","g","<p>Link strategy to a multi-year plan and test more than one scenario.</p>"),
+ I("Internal Controls","g","<p>Separate authorising, recording and custody of assets. Reconcile and review regularly.</p>"),
+ I("Audit and Internal Control","g","<p>Keep an audit file: ledgers, reconciliations, contracts, approvals and tax returns.</p>")]},
+standards:{title:"Accounting Standards",desc:"Full IFRS, IFRS for SMEs and US GAAP.",items:[
+ I("Comparison at a glance","g",table([["Area","Full IFRS","IFRS for SMEs","US GAAP"],["Inventory LIFO","Not allowed","Not allowed","Allowed"],["Goodwill","Impairment tested","Amortised","Impairment tested (private companies may elect to amortise)"],["Development costs","Capitalise if criteria met","Check the edition you apply","Generally expensed, with exceptions"]]),["ifrs","fasb"]),
+ P("Cambodian standards (CIFRS)","Add which framework your entity must apply and the regulator's reference.")]},
+ifrs:{title:"Full IFRS",parent:"standards",desc:"For publicly accountable entities.",items:[
+ I("Overview and key standards","g","<p>IAS 1 presentation, IAS 2 inventories, IAS 16 PPE, IFRS 9 financial instruments, IFRS 15 revenue, IFRS 16 leases.</p>",["ifrs"]),
+ I("IFRS 18 replaces IAS 1","g","<p>Effective for annual periods beginning on or after 1 January 2027, with early application permitted. It restructures the statement of profit or loss.</p>",["ifrs"]),
+ I("Example: credit sale (IFRS 15)","g","<p>When control of goods passes (tax ignored):</p>"+table([["Account","Debit","Credit"],["Trade receivable","1,000",""],["Revenue","","1,000"]]),["ifrs"]),
+ P("Key requirements and practical explanations")]},
+sme:{title:"IFRS for SMEs",parent:"standards",desc:"A single simplified standard for entities without public accountability.",items:[
+ I("Third edition","g","<p>Issued February 2025; effective for periods beginning on or after 1 January 2027, with early application permitted. Check local adoption.</p>",["ifrs"]),
+ I("Example: accrued expense","g",table([["Account","Debit","Credit"],["Utilities expense","200",""],["Accrued liabilities","","200"]]),["ifrs"]),
+ P("Key requirements and practical explanations")]},
+gaap:{title:"GAAP (US)",parent:"standards",desc:"US GAAP, organised in the FASB Accounting Standards Codification.",items:[
+ I("Overview","g","<p>Key topics include ASC 606 revenue and ASC 842 leases. If you mean another country's GAAP, rename this page.</p>",["fasb"]),
+ P("Examples and journal entries")]},
+cambodia:{title:"Cambodia Regulations",desc:"Tax filing, calculations, Tax on Salary and Prakas.",items:[]},
+monthly:{title:"Monthly Tax",parent:"cambodia",desc:"Declarations, deadlines and documents.",items:[
+ I("Filing deadlines","s","<p>E-filing and payment: by the 25th of the following month. Manual filing: generally the 20th. Confirm on the GDT calendar, especially around holidays.</p>",["ktax","gdt"]),
+ I("Common monthly taxes","g","<p>Tax on salary, fringe benefit tax, withholding tax, VAT and prepayment of tax on income. Which apply depends on your registration.</p>",["gdt"]),
+ I("Supporting documents checklist","g","<ul><li>Sales and purchase invoices</li><li>Payroll register</li><li>Contracts subject to withholding</li><li>Bank statements and payment receipts</li></ul>")]},
+calc:{title:"Tax Calculation",parent:"cambodia",desc:"Formulas and worked examples.",items:[
+ I("Progressive salary tax formula","s","<p>Tax = taxable salary × band rate − quick deduction. See the bands under Tax on Salary.</p><p>Example: 3,700,000 × 10% − 175,000 = KHR 195,000.</p>",["tos"]),
+ P("VAT, withholding tax and tax on income examples","Add each rate only after checking the official text.")]},
+salary:{title:"Tax on Salary",parent:"cambodia",desc:"Rates, calculator, benefits and employer duties.",items:[
+ I("Resident monthly rates","s",table([["Taxable salary (KHR)","Rate","Quick deduction"],["0 – 1,500,000","0%","0"],["1,500,001 – 2,000,000","5%","75,000"],["2,000,001 – 8,500,000","10%","175,000"],["8,500,001 – 12,500,000","15%","600,000"],["Over 12,500,000","20%","1,225,000"]])+"<p>Non-residents: flat 20%. Residents deduct KHR 150,000 each for a non-working spouse and each qualifying child.</p>",["tos","gdt"]),
+ I("Salary tax calculator (resident)","s",`<div class="calc"><label>Monthly taxable salary (KHR)<input id="sal" type="number" min="0" value="4000000"></label><label>Qualifying dependants<input id="dep" type="number" min="0" value="2"></label>Estimated tax: <output id="out"></output></div><p>Estimate only. It does not work out which pay items or contributions are taxable.</p>`,["tos"]),
+ I("Taxable benefits","s","<p>Fringe benefit tax is 20% of the value of taxable benefits, such as private housing, private vehicle use or school fees. It is separate from salary tax and borne by the employer.</p>",["tos"]),
+ I("Employer responsibilities","g","<p>Calculate, withhold, declare and pay monthly; keep the payroll records.</p>",["gdt"])]},
+prakas:{title:"Prakas",parent:"cambodia",desc:"Search by topic or reference number.",items:[
+ I("Prakas 234: NSSF contributory wage","s","<p>Topic: Social security. Effective 19 October 2026; applied from the November 2026 contribution period. Floor KHR 600,000, ceiling KHR 1,500,000.</p>",["knssf"]),
+ I("Prakas 226/26: minimum wage 2027","s","<p>Topic: Wages. Dated 30 September 2026, effective 1 January 2027. Garment, textile, footwear, travel goods and bags: USD 212 (probation USD 210).</p>",["kwage"]),
+ I("Prakas 214/25: minimum wage 2026","s","<p>Topic: Wages. Dated 17 September 2025, effective 1 January 2026. Same sectors: USD 210 (probation USD 208).</p>",["mlvt"])]},
+hr:{title:"HR Compliance",desc:"Employment and payroll duties in Cambodia.",items:[
+ I("NSSF compliance","s",table([["Scheme","Employer","Employee"],["Occupational risk","0.8%","—"],["Health care","2.6%","—"],["Pension","2%","2%"]])+"<p>Contributory wage: KHR 600,000 to 1,500,000 from November 2026. NSSF uses wage bands, so check its table for exact amounts.</p>",["knssf","nssf"]),
+ I("Working hours and overtime","g","<p>Labour Law baseline: 8 hours a day, 48 a week. Overtime is generally paid at 150%, and 200% at night or on the weekly day off. Verify conditions and sector rules.</p>",["mlvt"]),
+ I("Leave entitlements","g","<p>Annual leave accrues at 1.5 working days per month of service, rising with seniority. Maternity leave is 90 days; pay conditions apply.</p>",["mlvt"]),
+ I("Payroll and salary administration","g","<p>Keep a payroll ledger and payslips, and check the minimum wage for your sector.</p>",["mlvt"]),
+ P("Employment contracts","Add fixed and undetermined duration contract rules and templates."),
+ P("Employee benefits","Add seniority payment, allowances and company benefits."),
+ P("Labour law requirements","Add registration, inspection and foreign worker quota duties."),
+ P("HR policies and procedures","Add internal regulations and HR procedures.")]}
+};
+/* Menu and homepage */
+const MENU=[["finance"],["standards",["ifrs","sme","gaap"]],["cambodia",["monthly","calc","salary","prakas"]],["hr"]];
+const POPULAR=[["Salary tax calculator","salary"],["Monthly deadlines","monthly"],["NSSF rates","hr"],["Prakas","prakas"],["IFRS for SMEs","sme"]];
+</script><script>/* SITE STRUCTURE. A topic is [title, intro, sections].
+   A section is either the title of an item in content.js, or ["Heading","<p>HTML</p>","s"|"g",[source keys]].
+   No sections = the page shows "In preparation". */
+const je=(a,b,n)=>table([["Account","Debit","Credit"],[a,n,""],[b,"",n]]);
+const TREE=[
+["Finance Modules","Practical knowledge and resources for financial planning, management, reporting, and control.",[
+ ["Topics",["Financial Management","Budgeting and Forecasting","Financial Reporting","Financial Analysis","Internal Controls","Cash Flow Management","Financial Planning"].map(t=>[t,"Core concepts and daily practice.",[t]]).concat([["Audit Management","Preparing for and managing an audit.",["Audit and Internal Control"]]])]]],
+["Accounting Standards","Technical references and guidance on international accounting frameworks and reporting requirements.",[
+ ["Full IFRS",[["Full IFRS overview","For publicly accountable entities.",["Overview and key standards","IFRS 18 replaces IAS 1"]],
+  ["IAS 2 Inventories","Measuring inventory.",[["Explanation","<p>Inventory is measured at the lower of cost and net realisable value. LIFO is not permitted.</p>","g",["ifrs"]],["Journal entry: write-down","<p>Illustrative amount.</p>"+je("Inventory write-down expense","Inventory","500"),"g"]]],
+  ["IFRS 15 Revenue","Revenue from contracts with customers.",[["Five steps","<ol><li>Identify the contract</li><li>Identify performance obligations</li><li>Determine the price</li><li>Allocate the price</li><li>Recognise revenue as obligations are satisfied</li></ol>","g",["ifrs"]],"Example: credit sale (IFRS 15)"]],
+  ["IFRS 16 Leases","Lessee accounting.",[["Explanation","<p>A lessee recognises a right-of-use asset and a lease liability, with optional exemptions for short-term and low-value leases.</p>","g",["ifrs"]],["Journal entry: commencement","<p>Present value of payments, illustrative.</p>"+je("Right-of-use asset","Lease liability","10,000"),"g"]]]]],
+ ["IFRS for SMEs",[["IFRS for SMEs overview","A simplified standard for entities without public accountability.",["Third edition","Example: accrued expense"]]]],
+ ["GAAP",[["US GAAP overview","FASB Accounting Standards Codification.",["Overview"]]]],
+ ["Comparisons",[["Framework comparison","Main differences at a glance.",["Comparison at a glance"]]]]]],
+["Cambodia Regulations","Essential Cambodian tax regulations, filing requirements, tax calculations, and official regulatory references.",[
+ ["Monthly Tax",[["Monthly tax obligations","Taxes commonly declared each month.",["Common monthly taxes"]],["Tax declarations","What goes into the monthly return.",[]],["Filing procedures","Submitting and paying.",[]],["Tax deadlines","When returns are due.",["Filing deadlines"]],["Supporting documents","Records to keep for each filing.",["Supporting documents checklist"]]]],
+ ["Tax Calculation",[["Tax calculation methods","How progressive salary tax works.",["Progressive salary tax formula"]],["Tax formulas","Formulas used in payroll.",["Progressive salary tax formula"]],["Practical examples","Worked calculations.",[["Single resident","<p>Taxable KHR 2,400,000: 2,400,000 × 10% − 175,000 = <b>KHR 65,000</b>.</p>","s",["tos"]],["Three dependants","<p>KHR 10,000,000 − 450,000 = 9,550,000. × 15% − 600,000 = <b>KHR 832,500</b>.</p>","s",["tos"]]]],["Applicable tax rates","Salary and fringe benefit rates.",["Resident monthly rates","Taxable benefits"]]]],
+ ["Tax on Salary",[["Tax on Salary rules","Monthly tax on employment income, withheld by the employer.",["Resident monthly rates"]],["Taxable benefits","Benefits in kind.",["Taxable benefits"]],["Salary tax calculations","Estimate a resident's monthly tax.",["Progressive salary tax formula","Salary tax calculator (resident)"]],["Employee examples","Worked employee cases.",[["Employee with two dependants","<p>KHR 4,000,000 − 300,000 = 3,700,000. × 10% − 175,000 = <b>KHR 195,000</b>.</p>","s",["tos"]],["Non-resident employee","<p>KHR 4,000,000 × 20% = <b>KHR 800,000</b>, with no dependant deduction.</p>","s",["tos"]]]],["Employer obligations","Withholding, filing and records.",["Employer responsibilities","Filing deadlines"]]]],
+ ["Prakas",[["Prakas register","Reference numbers, dates, topics and documents.",["Prakas 234: NSSF contributory wage","Prakas 226/26: minimum wage 2027","Prakas 214/25: minimum wage 2026",["Official documents","<p>Official PDF copies are not yet attached. The source links under each entry lead to the pages used.</p>","g",["mlvt"]]]]]]]],
+["HR Compliance","Employment regulations, payroll administration, statutory obligations, and human resource compliance.",[
+ ["Topics",[["Employment Contracts","Forming and managing contracts.",[]],["Payroll Administration","Running compliant payroll.",["Payroll and salary administration"]],["NSSF Compliance","Contributions and wage thresholds.",["NSSF compliance"]],["Annual Leave and Public Holidays","Leave accrual and holidays.",["Leave entitlements"]],["Working Hours and Overtime","Hours and premium rates.",["Working hours and overtime"]],["Employee Benefits","Statutory and company benefits.",[]],["Labour Law","Core duties of employers.",[]],["HR Policies and Procedures","Internal rules.",[]]]]]]];
+/* Homepage "Latest updates": [date, note, topic title] */
+const UPDATES=[["21 Dec 2026","NSSF contributory wage thresholds revised","NSSF Compliance"],["21 Dec 2026","2027 minimum wage for garment and related sectors","Prakas register"],["21 Dec 2026","IFRS 18 and IFRS for SMEs third edition dates","Full IFRS overview"]];
+</script><script>/* Routing, pages, search. Text lives in content.js and topics.js. */
+const $=s=>document.querySelector(s), app=$("#app"), q=$("#q");
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-");
+const ITEMS={};Object.values(PAGES).forEach(p=>p.items.forEach(x=>ITEMS[x.t]=x));
+const ALL=[];TREE.forEach(([cat,,groups])=>groups.forEach(([g,ts])=>ts.forEach(([t,intro,secs])=>ALL.push({t,intro,cat,g,id:slug(t),secs:secs.map(s=>typeof s=="string"?ITEMS[s]:{t:s[0],body:s[1],status:s[2],src:s[3]})}))));
+const a=t=>`<a href="#/${t.id}">${t.t}</a>`;
+const STATUS={s:"Secondary source checked",g:"General explanation, verify before use",p:"Placeholder"};
+const text=t=>[t.t,t.intro,t.cat,t.g,...t.secs.map(s=>s.t+" "+s.body)].join(" ").replace(/<[^>]+>/g," ").toLowerCase();
+const list=ts=>`<ul class="list">${ts.map(t=>`<li>${a(t)}<span>${t.cat} / ${t.g}. ${t.intro}</span></li>`).join("")||"<li>No match. Try a shorter word.</li>"}</ul>`;
+const section=(s,i)=>`<section id="s${i}"><h2>${s.t}</h2><p class="status">${STATUS[s.status]}</p>${s.body}</section>`;
+function side(cur){return TREE.map(([cat,,groups])=>`<details${cur&&cur.cat==cat?" open":""}><summary>${cat}</summary>${groups.map(([g])=>`<h3>${g}</h3>`+ALL.filter(t=>t.cat==cat&&t.g==g).map(t=>`<a href="#/${t.id}"${t==cur?' aria-current="page"':""}>${t.t}</a>`).join("")).join("")}</details>`).join("")}
+function article(t){
+ const refs=[...new Set(t.secs.flatMap(s=>s.src||[]))];
+ const toc=t.secs.map((s,i)=>[s.t,"s"+i]).concat([["References","refs"]]);
+ return `<div class="doc"><aside class="side">${side(t)}</aside><article><p class="crumbs"><a href="#/">Home</a> / <a href="#/${slug(t.cat)}">${t.cat}</a> / ${t.g}</p><h1>${t.t}</h1><p class="lead">${t.intro}</p><p class="status">Last updated ${CHECKED}</p>
+ ${t.secs.map(section).join("")||"<section><h2>In preparation</h2><p>This page has not been written yet. Do not rely on it until its content and references are added.</p></section>"}
+ <section id="refs"><h2>References</h2>${refs.length?`<ul>${refs.map(k=>`<li><a href="${SOURCES[k][1]}" target="_blank" rel="noopener">${SOURCES[k][0]}</a></li>`).join("")}</ul>`:"<p>No references added yet.</p>"}<button class="btn" data-dl="${t.id}">Download this page</button></section></article>
+ <nav class="toc" aria-label="On this page"><strong>On this page</strong>${toc.map(([n,i])=>`<button data-go="${i}">${n}</button>`).join("")}</nav></div>`}
+const visual=`<svg viewBox="0 0 400 320" aria-hidden="true"><path fill="#EFF7FA" d="M60 20h320v280H60z"/><path fill="#A9D6E5" d="M110 300V130l70-30v200z"/><path fill="#E9DED5" d="M180 300V60l60 25v215z"/><path fill="#19324D" d="M240 300V150h46v150z"/><g stroke="#75828A" fill="none"><path d="M20 300h370M286 300V40l70 30v230M300 46v254M314 52v248M328 58v242M342 64v236M110 160l70-30M110 190l70-30M110 220l70-30"/></g></svg>`;
+function home(){return `<div class="hero"><div><h1>Finance and Accounting Essential</h1><p class="lead">Your trusted knowledge resource for financial management, accounting standards, Cambodian tax regulations, and HR compliance. Bringing essential professional knowledge and practical references together in one place.</p><button class="btn" data-go="explore">Explore Resources</button></div>${visual}</div>
+<div class="wrap" id="explore"><h2>Explore Professional Resources</h2>${TREE.map(([c,d],i)=>`<a class="row" href="#/${slug(c)}"><span>0${i+1}</span><strong>${c}</strong><p>${d}</p></a>`).join("")}
+<h2>Latest updates</h2><ul class="list">${UPDATES.map(([d,n,t])=>`<li><a href="#/${slug(t)}">${n}</a><span>${d}</span></li>`).join("")}</ul></div>`}
+function render(){
+ const id=location.hash.slice(2), term=q.value.trim().toLowerCase(), t=ALL.find(x=>x.id==id), c=TREE.find(x=>slug(x[0])==id);
+ if(term) app.innerHTML=`<div class="wrap"><h1>Search results</h1>${list(ALL.filter(x=>text(x).includes(term)))}</div>`;
+ else if(t) app.innerHTML=article(t);
+ else if(c) app.innerHTML=`<div class="wrap"><p class="crumbs"><a href="#/">Home</a> / ${c[0]}</p><h1>${c[0]}</h1><p class="lead">${c[1]}</p>${c[2].map(([g])=>`<h2>${g}</h2>`+list(ALL.filter(x=>x.cat==c[0]&&x.g==g))).join("")}</div>`;
+ else if(id=="library") app.innerHTML=`<div class="wrap"><h1>Resource library</h1><p class="lead">Every reference page. Type in the search bar to filter, or open a page to download it.</p>${list(ALL)}</div>`;
+ else app.innerHTML=home();
+ calc();
+}
+/* Resident Tax on Salary: [upper limit, rate, quick deduction] */
+function calc(){if(!$("#sal"))return;const base=Math.max(0,$("#sal").value-150000*Math.max(0,$("#dep").value));
+ const [,r,d]=[[15e5,0,0],[2e6,.05,75000],[85e5,.1,175000],[125e5,.15,6e5],[Infinity,.2,1225000]].find(b=>base<=b[0]);
+ $("#out").textContent="KHR "+Math.round(base*r-d).toLocaleString("en-US")}
+/* Download a page as a standalone, printable HTML document */
+function download(t){const refs=[...new Set(t.secs.flatMap(s=>s.src||[]))].map(k=>`<li>${SOURCES[k][0]}: ${SOURCES[k][1]}</li>`).join("");
+ const body=t.secs.filter(s=>!s.body.includes("<input")).map(section).join("")||"<p>In preparation.</p>";
+ const url=URL.createObjectURL(new Blob([`<!doctype html><meta charset="utf-8"><title>${t.t}</title><style>body{font:15px/1.6 sans-serif;max-width:700px;margin:40px auto}td,th{border:1px solid #999;padding:5px}table{border-collapse:collapse}</style><h1>${t.t}</h1><p>Finance & Accounting Essential. Last updated ${CHECKED}.</p>${body}<ul>${refs}</ul>`],{type:"text/html"}));
+ Object.assign(document.createElement("a"),{href:url,download:t.id+".html"}).click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$("#nav").innerHTML=`<a href="#/">Home</a>`+TREE.map(([c,,gs])=>`<div class="drop"><a href="#/${slug(c)}">${c}</a><div class="sub">${gs.map(([g])=>{const ts=ALL.filter(t=>t.cat==c&&t.g==g);return g=="Topics"?ts.map(a).join(""):`<a href="#/${ts[0].id}">${g}</a>`}).join("")}</div></div>`).join("");
+$("#links").innerHTML=TREE.map(([c])=>`<a href="#/${slug(c)}">${c}</a>`).join("")+`<a href="#/library">Resource library</a>`;
+document.addEventListener("click",e=>{const d=e.target.dataset;if(d.go)document.getElementById(d.go).scrollIntoView();if(d.dl)download(ALL.find(t=>t.id==d.dl))});
+app.addEventListener("input",calc);q.addEventListener("input",render);
+addEventListener("hashchange",()=>{q.value="";$("#nav").classList.remove("open");document.activeElement.blur();render();scrollTo(0,0)});
+$("#menu").onclick=()=>$("#nav").classList.toggle("open");
+addEventListener("scroll",()=>$("#top").hidden=scrollY<300);$("#top").onclick=()=>scrollTo(0,0);
+render();
+</script></body></html>
